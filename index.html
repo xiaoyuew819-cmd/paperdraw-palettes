@@ -79,12 +79,18 @@ body.big{display:block;height:100dvh}
 @media(max-width:900px){.paper #detail{min-height:0}#toast{bottom:24px}.toolbar .row{gap:6px}.dl{justify-content:space-between}}
 @media(max-width:565px){#view:has(#grid:not([hidden])){height:45dvh}#grid:not([hidden]){padding-bottom:6px}.big #view:has(#grid:not([hidden])){height:auto}.inputs i{height:30px}.hint{margin-bottom:0}}
 @media(max-width:370px){h1{font-size:13px}.toolbar{padding:9px}.pill{font-size:11px}.versions button{padding:4px 5px}.theme{gap:4px;font-size:12px}.swatch{width:14px}.logo{font-size:16px}.inputs small{font-size:10px}nav{gap:0}nav button{font-size:13px}}
+#multi-link{padding:0 11px;height:35px;border-radius:8px;border:1px solid #dce1ec;gap:7px}
+#multi-link i{width:24px;height:14px;border-radius:3px;background:linear-gradient(90deg,#3F6EC8 20%,#B00030 20% 40%,#F8D83E 40% 60%,#90C0E8 60% 80%,#F7A878 80%)}
+.site-actions{display:flex;align-items:center;gap:8px}
+@media(max-width:1050px){#multi-link{font-size:12px;padding:0 9px}#multi-link i{width:18px}.site-actions{gap:6px}}
+@media(max-width:565px){.site-actions #share{font-size:0;gap:0;padding:0 10px}.site-actions #share:after{content:'分享';font-size:12px;margin-left:5px}.site-actions #share svg{width:14px}}
+@media(max-width:360px){#multi-link i{display:none}.site-actions #share svg{display:none}.site-actions #share:after{margin:0}}
 </style></head>
 <body>
 <header>
  <div class="logo"><svg width="30" height="28" viewBox="0 0 30 28" fill="none" aria-hidden="true"><path d="M2 8 15 1l13 7-13 7Z" fill="#547BD7"/><path d="m2 14 4-2 9 5 9-5 4 2-13 7Z" fill="#9874C3"/><path d="m2 20 4-2 9 5 9-5 4 2-13 7Z" fill="#E68F6B"/></svg>PaperDraw<span>论文配色图鉴</span></div>
  <nav id="tabs" aria-label="论文插图"></nav>
- <button id="share" class="fill"><svg class="icon" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 .1l3.2-3.2a5 5 0 0 0-7-7L11.4 5.7M14 10a5 5 0 0 0-7-.1l-3.2 3.2a5 5 0 0 0 7 7l1.8-1.8"/></svg>复制分享链接</button>
+ <div class="site-actions"><a href="multitone/" id="multi-link"><i></i>多色调版</a><button id="share" class="fill"><svg class="icon" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 .1l3.2-3.2a5 5 0 0 0-7-7L11.4 5.7M14 10a5 5 0 0 0-7-.1l-3.2 3.2a5 5 0 0 0 7 7l1.8-1.8"/></svg>复制分享链接</button></div>
 </header>
 <main>
  <section>
@@ -113,5 +119,5 @@ body.big{display:block;height:100dvh}
 </main>
 <div id="toast" hidden role="status"></div>
 <noscript>请启用 JavaScript 以切换图稿和配色。</noscript>
-<script src="gallery.js"></script>
+<script src="gallery.js?v=multitone"></script>
 </body></html>

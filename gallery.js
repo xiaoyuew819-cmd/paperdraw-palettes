@@ -236,6 +236,7 @@ function resize(z=zoom){
 }
 function render(){
  const t=oldMode?original:themes[cur],a=artwork()
+ if($('#multi-link'))$('#multi-link').href='multitone/#'+fig+'/prism'
  $('#fid').textContent='图 '+fig;$('h1').textContent=data[fig].title
  ;[...$('#tabs').children].forEach((b,i)=>toggle(b,fig===ids[i]))
  ;[...$('#versions').children].forEach((b,i)=>{b.textContent='版本 '+data[fig].versions[i].v;toggle(b,side===i)})

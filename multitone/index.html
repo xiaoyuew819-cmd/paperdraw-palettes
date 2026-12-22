@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<title>多色调图鉴 · PaperDraw</title>
+<meta name="description" content="在同一张论文插图上比较 Mist 和 Prism 两组五色方案。支持滑动对比、并排浏览、放大和复制色值。">
+<meta property="og:title" content="多色调图鉴 · PaperDraw">
+<meta property="og:description" content="7 幅科研图，2 组五色方案。滑动分界线，比较相同构图的颜色层次。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiaoyuew819-cmd.github.io/paperdraw-palettes/multitone/">
+<meta property="og:image" content="https://xiaoyuew819-cmd.github.io/paperdraw-palettes/multitone/images/prism/4-4.webp">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<style>
+:root{color-scheme:light;--fg:#1e2433;--sub:#626b7d;--line:#dfe4eb;--blue:#365dab;--night:#1c2436;--paper:#fff;--mist:#d8d0f0;--prism:#3f6ec8}
+*{box-sizing:border-box}
+html,body,h1,h2,p{margin:0}
+body{color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#f2f4f8}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;padding:0;background:none;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;border-radius:8px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #7390e5;outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}
+button svg,a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button:not(:disabled):hover,a:hover{color:#3057a7;background-color:#edf2fd}
+[hidden]{display:none!important}
+header,nav,.tools,.actions,.title,.foot,.flex,.step,.legend,.hint,.switch,.magnify{display:flex;align-items:center}
+header,.foot,.tools,.flex,.legend{justify-content:space-between}
+header{background:var(--paper);padding:0 26px;border-bottom:1px solid var(--line);gap:14px;min-height:65px}
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand b{font-size:19px;font-weight:710;letter-spacing:-.65px}
+.brand span{font-size:14px;line-height:17px;border-left:1px solid var(--line);padding-left:13px;margin-left:5px;font-weight:520;color:#586276}
+nav{gap:4px}nav button{height:35px;min-width:46px;font:550 14px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#586277;font-variant-numeric:tabular-nums}
+nav [aria-current=true]{background:#e9effe;color:var(--blue);font-weight:700}
+.actions{gap:9px;font-weight:520;font-size:13px}
+.actions a,.actions button{padding:0 13px;height:35px}
+.actions a{border:1px solid var(--line)}
+.actions #share{background:var(--night);color:white}
+.actions #share:hover{background:#3b4862}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(294px,22vw,342px);min-height:0}
+.workspace{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tools{padding:15px 24px;gap:10px;flex-wrap:wrap}
+.title{gap:11px}
+.counter{line-height:24px;font-size:12px;background:#e2e7f0;color:#455472;padding:0 8px;border-radius:6px;font-weight:620}
+h1{font-size:17px;letter-spacing:-.2px;line-height:1.35;font-weight:640}
+.switch{padding:3px;border-radius:10px;background:#e3e8f0;gap:2px}
+.switch button{padding:0 12px;min-height:32px;font-size:13px;color:#536076;font-weight:520}
+.switch [aria-pressed=true]{color:var(--night);background:white;box-shadow:0 1px 4px #26395822;font-weight:620}
+.dot{width:10px;height:10px;border-radius:100%;background:var(--c);box-shadow:inset 0 0 0 .5px #0001}
+#view{min-height:0;min-width:0;overflow:auto;margin:0 20px;scrollbar-width:thin;display:flex;overscroll-behavior:contain;border-radius:9px;position:relative}
+.paper{background:white;border:1px solid #dce2eb;box-shadow:0 2px 6px #26315b09;border-radius:10px;padding:15px}
+#frame{flex:none;margin:auto}
+#drawing{position:relative;width:100%;background:white;--split:50%}
+#drawing img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#drawing:not(.split){cursor:zoom-in}
+#drawing.split #mist{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{width:2px;background:#202946b8;height:calc(100% + 18px);position:absolute;top:-9px;left:var(--split);transform:translateX(-50%);pointer-events:none;box-shadow:0 0 0 1px #ffffffb3}
+#divider i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#1d273c;color:white;width:32px;height:32px;border:2px solid white;box-shadow:0 2px 10px #111a3144;display:grid;place-items:center}
+#divider svg{width:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+#handle{position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y;opacity:0}
+#handle:focus-visible+#divider i{outline:3px solid #3f6ec8;outline-offset:2px}
+#pair{width:100%;display:grid;gap:12px;grid-template-columns:1fr 1fr;align-content:center;margin:auto}
+#pair.stack{grid-template-columns:1fr}
+#pair button{display:block;text-align:left;white-space:normal;padding:10px 12px 12px}
+#pair button:hover{background:#fff;border-color:#7491d3}
+#pair img{display:block;width:100%;height:auto}
+#pair .flex{margin-bottom:8px}
+#pair .label{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+#pair small{color:var(--sub);font-size:12px}
+.foot{gap:12px;padding:14px 23px;color:var(--sub);font-size:13px}
+.step,.magnify{gap:5px}
+.step button,.magnify button{color:#344158;width:34px;height:33px}
+.step>span{font-size:12px;font-weight:550;font-variant-numeric:tabular-nums;min-width:45px;text-align:center}
+.magnify,.step{border-radius:9px;background:white;border:1px solid var(--line);padding:1px}
+#fit{min-width:44px;font-size:12px}
+#expand{width:auto;padding:0 10px;font-size:12px;gap:6px}
+.sep{height:16px;width:1px;background:var(--line)}
+.hint{gap:9px;font-size:12px}
+aside{padding:22px 22px 18px;background:white;border-left:1px solid var(--line);overflow:auto;min-height:0;scrollbar-width:thin}
+h2{font-size:16px;font-weight:650;line-height:24px}
+.eyebrow{color:#727e92;font-size:11px;font-weight:550;letter-spacing:1px}
+.palette{margin-top:21px}
+.palette+.palette{border-top:1px solid var(--line);padding-top:20px}
+.pname{font:600 22px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.3px;gap:9px}
+.pname span{font:500 12px/20px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:0;color:#5e697d}
+.palette .to{height:26px;padding:0 9px;font-size:12px;border-radius:6px;background:#eef1f7;color:#4b5873}
+.palette .to[aria-pressed=true]{background:var(--night);color:white}
+.palette p{font-size:12px;margin:7px 0 11px;color:var(--sub);line-height:1.6}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.chips button{border-radius:5px;display:block;min-width:0;position:relative}
+.chips i{height:46px;background:var(--chip);border-radius:5px;display:block;box-shadow:inset 0 0 0 .5px #1111;transition:transform .18s}
+.chips button:hover{background:transparent}
+.chips button:hover i{transform:translateY(-3px)}
+.chips small{display:block;font:10px/1.5 ui-monospace,Menlo,monospace;color:#4e5668;margin-top:7px;letter-spacing:-.35px}
+.info{padding-top:18px;border-top:1px solid var(--line);margin-top:24px}
+.info h2{font-size:13px}
+.info p{font-size:13px;line-height:1.75;margin-top:6px;color:#5d687d}
+.info a{font-size:13px;color:#385fb1;margin-top:13px;gap:4px}
+.info a svg{width:14px;height:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--night);padding:10px 15px;color:white;white-space:nowrap;border-radius:9px;font-size:13px;box-shadow:0 4px 20px #1422402b;z-index:10}
+#failure{margin:auto;text-align:center;color:var(--sub)}
+#failure button{margin:12px auto;padding:6px 18px;border:1px solid var(--line);background:white}
+body.big{grid-template-rows:100%}.big header,.big aside{display:none}.big main{grid-template-columns:100%}
+@media(max-height:730px) and (min-width:901px){header{min-height:54px}.tools,.foot{padding-block:10px}.palette{margin-top:14px}.palette+.palette{padding-top:13px}.chips i{height:36px}aside{padding-block:15px}.info{margin-top:16px;padding-top:12px}}
+@media(max-width:1170px){header{padding:0 18px}.brand span{display:none}nav{gap:1px}nav button{min-width:43px}.tools,.foot{padding-inline:15px}.switch button{padding-inline:9px}.hint{font-size:11px}#view{margin:0 13px}aside{padding-inline:17px}h1{font-size:15px}}
+@media(max-width:960px){body{height:auto;display:block}header{padding:12px 16px 8px;flex-wrap:wrap;gap:10px}nav{order:3;width:100%;justify-content:space-between}nav button{flex:1;max-width:85px}main{display:block}#view{height:clamp(240px,65vw,490px)}.big #view{height:auto}.big .workspace{height:100dvh}aside{border:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:22px;padding:16px 20px 26px}.legend,.info{grid-column:1/-1}.palette+.palette{border-top:none;padding-top:0}.palette{margin-top:15px}.info{margin-top:15px;padding-top:12px}.chips small{font-size:11px}.tools,.foot{padding-block:11px}.paper{padding:9px}.actions{font-size:12px;gap:7px}.actions a,.actions button{padding:0 10px;height:33px}#pair.stack{width:100%}}
+@media(max-width:680px){header{padding:10px 13px 7px}.brand b{font-size:17px}.brand img{width:24px}h1{font-size:16px}.tools{gap:10px;display:grid;grid-template-columns:1fr}.switch button{flex:auto;font-size:12px;padding:0 6px;gap:5px}.switch button svg{width:14px}#view{margin:0 11px;height:clamp(205px,62vw,405px)}#view[data-kind="square"]{height:min(94vw,510px)}#view[data-kind="short"]{height:clamp(145px,40vw,270px)}.big #view[data-kind]{height:auto}.foot{gap:5px;flex-wrap:wrap;padding:9px 12px 11px}.hint{display:none}body[data-mode="slide"] .hint{display:flex;order:3;width:100%;justify-content:center}.paper{padding:7px}.step,.magnify{gap:1px}.step button,.magnify button{height:32px;width:29px}#expand{padding-inline:8px}aside{display:block;padding:15px 16px 24px}.palette+.palette{padding-top:14px;border-top:1px solid var(--line)}.palette p{margin:5px 0 9px}.chips i{height:39px}.chips small{margin-top:4px}.chips{gap:6px}.pname{font-size:20px}.palette{margin-top:13px}.info{padding-top:13px}#pair{gap:8px;margin:0 auto auto}#pair .flex{margin-bottom:6px}#pair button{padding:8px}#view[data-kind].paired{height:auto;overflow:visible}.big #view[data-kind].paired{height:auto;overflow:auto}}
+@media(max-width:370px){.actions a,.actions button{padding-inline:8px;font-size:11px;gap:4px}.brand{gap:4px}.brand b{font-size:16px}.switch button{font-size:11px;padding-inline:4px}nav button{min-width:0}.title{gap:6px}.chips small{font-size:10px}.foot{padding-inline:9px}.step button,.magnify button{width:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-mode="prism">
+<header>
+ <div class="brand"><img src="../mark.svg" alt="" width="30" height="28"><b>PaperDraw</b><span>多色调图鉴</span></div>
+ <nav id="tabs" aria-label="切换论文插图"></nav>
+ <div class="actions">
+  <a class="home" href="../">三色版</a>
+  <button id="share"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 .1l3.2-3.2a5 5 0 0 0-7-7L11.4 5.7M14 10a5 5 0 0 0-7-.1l-3.2 3.2a5 5 0 0 0 7 7l1.8-1.8"/></svg>复制分享链接</button>
+ </div>
+</header>
+<main>
+<section class="workspace">
+ <div class="tools">
+  <div class="title"><span id="fig" class="counter">图 4-4</span><h1>掩码引导姿态头</h1></div>
+  <div class="switch" aria-label="显示方式">
+   <button data-mode="mist"><span class="dot" style="--c:var(--mist)"></span>Mist</button>
+   <button data-mode="prism"><span class="dot" style="--c:var(--prism)"></span>Prism</button>
+   <button data-mode="slide"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 9l-3 3 3 3m8-6 3 3-3 3"/></svg>滑动对比</button>
+   <button data-mode="pair"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg>并排看</button>
+  </div>
+ </div>
+ <div id="view" tabindex="0" aria-label="高清图稿">
+  <div class="paper" id="frame">
+   <div id="drawing">
+    <img id="prism" alt="Prism 配色" draggable="false">
+    <img id="mist" alt="Mist 配色" draggable="false" hidden>
+    <input id="handle" type="range" min="0" max="100" value="50" aria-label="左右拖动比较 Mist 和 Prism" hidden>
+    <div id="divider" hidden><i><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></i></div>
+   </div>
+  </div>
+  <div id="pair" hidden>
+   <button class="paper" data-mode="mist"><span class="flex"><span class="label"><i class="dot" style="--c:var(--mist)"></i>A　Mist</span><small>单独查看 ↗</small></span><img id="a" alt="Mist"></button>
+   <button class="paper" data-mode="prism"><span class="flex"><span class="label"><i class="dot" style="--c:var(--prism)"></i>B　Prism</span><small>单独查看 ↗</small></span><img id="b" alt="Prism"></button>
+  </div>
+  <div id="failure" hidden>图稿加载失败，请检查网络。<br><button id="retry">重新加载</button></div>
+ </div>
+ <div class="foot">
+  <div class="step">
+   <button id="prev" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+   <span id="count"></span>
+   <button id="next" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="magnify">
+   <button id="minus" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   <button id="fit" title="适应窗口">100%</button>
+   <button id="plus" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><i class="sep"></i>
+   <button id="expand"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg><span>大图</span></button>
+  </div>
+ </div>
+</section>
+<aside>
+ <div class="legend"><h2>五色方案</h2><span class="eyebrow">点击色块复制色值</span></div>
+ <div class="palette">
+  <div class="flex"><button class="pname" data-mode="mist">Mist <span>柔雾</span></button><button data-mode="mist" class="to">查看</button></div>
+  <p>淡紫和灰粉区分分支，奶油黄点出关键步骤。</p>
+  <div id="chipsA" class="chips"></div>
+ </div>
+ <div class="palette">
+  <div class="flex"><button class="pname" data-mode="prism">Prism <span>棱彩</span></button><button data-mode="prism" class="to">查看</button></div>
+  <p>蓝色串起主流程，深红强调分支，暖黄和杏色标出操作与输出。</p>
+  <div id="chipsB" class="chips"></div>
+ </div>
+ <div class="info">
+  <h2>图中内容</h2>
+  <p id="detail"></p>
+  <a href="../" class="home">查看这张图的三色方案 <svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+ </div>
+</aside>
+</main>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 查看图鉴。</noscript>
+<script>
+const list=[
+ ['1-2','研究内容与技术路线',4,2327,2216,'四个研究问题分别对应长时跟踪、姿态估计、行为识别与舱内监测。图底部展示地面端和舱端之间的数据交换。'],
+ ['4-3','跟踪与姿态估计总体框架',1,2449,1144,'一次文本提示启动跟踪，掩码与身份随视频传递。姿态头利用共享特征为每只小鼠估计七个关键点。'],
+ ['4-4','掩码引导姿态头',3,2449,1495,'分支 A 细化关键点坐标，分支 B 估计置信度。两路结果在右侧的推理阶段汇合，训练损失单列在下方。'],
+ ['4-7','双模态输入与训练样本',3,2449,1467,'同一个 8 秒窗口生成 64 帧骨架视频和 16 个时间步的关键点文本。运动学规则提供训练用的伪标签。'],
+ ['4-8','视觉语言模型行为识别',4,2449,1487,'骨架视频和关键点文本经模型融合，生成逐个体的行为时间线。图例用颜色和纹理区分八类行为。'],
+ ['5-3','天地协同系统架构',2,2449,1789,'地面端完成标注、分析与训练，舱端负责采集和实时监测。中间的箭头表示模型、配置和观测数据的传输方向。'],
+ ['5-4','舱内采样与坐标回映',3,2401,705,'先裁剪感兴趣区域并调整尺寸，完成姿态估计后，利用裁剪原点、缩放和填充参数将结果映射回原图。']
+];
+const palettes={mist:['#D8D0F0','#C8A0A0','#F8E8A4','#A8ACB8','#D0D0C7'],prism:['#3F6EC8','#B00030','#F8D83E','#90C0E8','#F7A878']};
+const $=s=>document.querySelector(s),each=(s,f)=>document.querySelectorAll(s).forEach(f);
+const names={mist:'Mist',prism:'Prism',slide:'滑动对比',pair:'并排对比'};
+const view=$('#view'),frame=$('#frame'),drawing=$('#drawing'),handle=$('#handle'),pair=$('#pair');
+let idx=2,mode='prism',zoom=1,split=50,last=-1;
+const root='https://xiaoyuew819-cmd.github.io/paperdraw-palettes/';
+const getPath=(t,id)=>'images/'+t+'/'+id+'.webp';
+const hash=()=> '#'+list[idx][0]+'/'+mode+(mode==='slide'?'/'+split:'');
+function toast(msg){
+ const bar=$('#toast');bar.textContent=msg;bar.hidden=false;
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>bar.hidden=true,1850)
+}
+async function copy(value,message){
+ try{await navigator.clipboard.writeText(value);toast(message)}
+ catch(err){
+  let t=document.createElement('textarea');t.value=value;t.readOnly=true;t.style.cssText='position:fixed;top:1px;left:-9999px';document.body.append(t);t.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();
+  if(ok)toast(message);else window.prompt('请复制以下内容',value)
+ }
+}
+function putHash(){
+ if(location.hash===hash())return;
+ try{history.replaceState(null,'',hash())}catch(e){}
+}
+function restore(){
+ const [id,kind,value]=location.hash.slice(1).split('/');
+ const found=list.findIndex(a=>a[0]===id);idx=found<0?2:found;
+ mode=Object.prototype.hasOwnProperty.call(names,kind)?kind:'prism';
+ split=/^\d{1,3}$/.test(value)?Math.min(100,Number(value)):50;
+ render(false)
+}
+function divider(){
+ drawing.style.setProperty('--split',split+'%');handle.value=split;
+ handle.setAttribute('aria-valuetext','Mist 占 '+split+'%，Prism 占 '+(100-split)+'%')
+}
+function size(z=zoom,fx=.5,fy=.5){
+ const a=list[idx], r=a[3]/a[4],w=view.clientWidth,h=view.clientHeight;
+ if(!w||!h)return;
+ const posX=(view.scrollLeft+w*fx)/view.scrollWidth, posY=(view.scrollTop+h*fy)/view.scrollHeight;
+ const paired=mode==='pair';
+ if(paired){
+  const stack=w<660||r>2.5;
+  pair.classList.toggle('stack',stack);
+  pair.style.maxWidth=(stack?(w<660?w:Math.min(w,Math.max(540,((h-100)/2)*r+28))):Math.min(w,Math.max(610,2*(h-56)*r+60)))+'px';
+  zoom=1;
+ }else{
+  zoom=Math.max(1,Math.min(5,z));
+  const pad=parseInt(getComputedStyle(frame).paddingLeft)*2+2;
+  frame.style.width=(Math.floor(Math.min(w-pad,(h-pad)*r)*zoom)+pad)+'px';
+  drawing.style.cursor=mode==='slide'?'ew-resize':zoom>1?'zoom-out':'zoom-in';
+  view.scrollLeft=view.scrollWidth*posX-w*fx;view.scrollTop=view.scrollHeight*posY-h*fy;
+ }
+ $('#fit').textContent=zoom===1?'适应':Math.round(zoom*100)+'%';
+ $('#minus').disabled=zoom===1;$('#plus').disabled=zoom>=5;
+ each('#minus,#fit,#plus,.magnify .sep',b=>b.hidden=paired)
+}
+function render(write=true){
+ const [id,title,v,w,h,info]=list[idx],slide=mode==='slide',paired=mode==='pair';
+ document.body.dataset.mode=mode;
+ document.title='图 '+id+' '+title+' · '+names[mode]+' | PaperDraw';
+ $('#fig').textContent='图 '+id;$('h1').textContent=title;$('#detail').textContent=info;
+ $('#count').textContent=String(idx+1).padStart(2,'0')+' / 07';
+ each('.home',b=>b.href=(location.protocol==='file:'?root:'../')+'#'+id+'/v'+v+'/coral');
+ each('#tabs button',(b,i)=>b.setAttribute('aria-current',String(i===idx)));
+ each('button[data-mode]',b=>{
+  b.setAttribute('aria-pressed',String(mode===b.dataset.mode));
+  if(b.classList.contains('to'))b.textContent=mode===b.dataset.mode?'当前':'查看'
+ });
+ frame.hidden=paired;pair.hidden=!paired;$('#failure').hidden=true;
+ view.dataset.kind=w/h<1.4?'square':w/h>2.6?'short':'wide';
+ view.classList.toggle('paired',paired);
+ $('#mist').hidden=mode==='prism';$('#prism').hidden=mode==='mist';
+ drawing.classList.toggle('split',slide);handle.hidden=$('#divider').hidden=!slide;
+ divider();drawing.style.aspectRatio=w+'/'+h;
+ if(last!==idx){
+  last=idx;
+  for(const [target,t] of [['#mist','mist'],['#prism','prism'],['#a','mist'],['#b','prism']]){
+   const img=$(target);img.alt='图 '+id+' '+title+' · '+names[t];
+   img.style.aspectRatio=w+'/'+h;
+   img.onerror=()=>{$('#failure').hidden=false;frame.hidden=pair.hidden=true};
+   img.src=getPath(t,id)
+  }
+ }
+ $('#hint').textContent=slide?'左侧 Mist　拖动分界线　右侧 Prism':paired?'点选任意一张可单独查看':'点击图稿放大　·　← → 切换插图';
+ size(1);view.scrollTop=0;view.scrollLeft=0;
+ if(write)putHash()
+}
+function go(i){idx=(i+list.length)%list.length;render()}
+list.forEach(([id,title],i)=>{
+ const b=document.createElement('button');b.textContent=id;b.title=title;b.setAttribute('aria-label','图 '+id+' '+title);
+ b.onclick=()=>go(i);$('#tabs').append(b)
+});
+for(const [t,tag] of [['mist','#chipsA'],['prism','#chipsB']]){
+ for(const c of palettes[t]){
+  const b=document.createElement('button');b.title='复制 '+c;b.setAttribute('aria-label',b.title);
+  b.innerHTML='<i style="--chip:'+c+'"></i><small>'+c+'</small>';b.onclick=()=>copy(c,'已复制 '+c);$(tag).append(b)
+ }
+}
+each('button[data-mode]',b=>b.onclick=()=>{
+ mode=b.dataset.mode;render();
+ if(innerWidth<=960 && b.closest('aside'))$('.workspace').scrollIntoView({block:'start'})
+});
+$('#retry').onclick=()=>{last=-1;render()};
+$('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);
+$('#share').onclick=()=>copy(root+'multitone/'+hash(),'已复制当前图稿的分享链接');
+handle.oninput=()=>{split=Number(handle.value);divider()};
+handle.onchange=putHash;
+$('#minus').onclick=()=>size(zoom/1.4);$('#fit').onclick=()=>size(1);$('#plus').onclick=()=>size(zoom*1.4);
+drawing.onclick=e=>{
+ if(mode==='slide')return;
+ const rect=view.getBoundingClientRect();size(zoom===1?2:1,(e.clientX-rect.x)/rect.width,(e.clientY-rect.y)/rect.height)
+};
+$('#expand').onclick=()=>{
+ const on=document.body.classList.toggle('big');$('#expand span').textContent=on?'退出大图':'大图';window.scrollTo(0,0);size(1)
+};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='Escape'){if(document.body.classList.contains('big'))$('#expand').click();else size(1);return}
+ if(e.target===handle)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(idx+(e.key==='ArrowLeft'?-1:1))}
+ if(/^[1234]$/.test(e.key)){mode=Object.keys(names)[Number(e.key)-1];render()}
+});
+window.addEventListener('hashchange',restore);
+new ResizeObserver(()=>size()).observe(view);restore()
+</script></body></html>
